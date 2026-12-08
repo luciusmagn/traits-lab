@@ -21,9 +21,10 @@ cargo run --bin bounds
 
 ## 2. Transit fares
 
-In `src/bin/fares.rs`, implement `Fare` for both fare types. `FlatFare` charges
-one fixed price. `MeteredFare` charges a boarding fee plus a fee for every stop.
-All prices are in cents. The boarding fee applies even for zero stops.
+In `src/bin/fares.rs`, define `Fare` and implement it for both fare types.
+`FlatFare` charges one fixed price. `MeteredFare` charges a boarding fee plus a
+fee for every stop. All prices are in cents. The boarding fee applies even for
+zero stops.
 
 Add a trait bound to `fare_table` and compute the price for every stop count in
 order. In `cheapest`, compare different fare types for one trip. Return `None`

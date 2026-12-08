@@ -1,9 +1,5 @@
 #![allow(dead_code, unused_variables)]
 
-trait Fare {
-    fn cents(&self, stops: u32) -> u64;
-}
-
 struct FlatFare {
     price: u32,
 }
@@ -11,18 +7,6 @@ struct FlatFare {
 struct MeteredFare {
     boarding: u32,
     per_stop: u32,
-}
-
-impl Fare for FlatFare {
-    fn cents(&self, stops: u32) -> u64 {
-        todo!()
-    }
-}
-
-impl Fare for MeteredFare {
-    fn cents(&self, stops: u32) -> u64 {
-        todo!()
-    }
 }
 
 fn fare_table<T>(fare: &T, stops: &[u32]) -> Vec<u64> {
