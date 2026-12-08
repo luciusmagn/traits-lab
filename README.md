@@ -2,7 +2,7 @@
 
 ## 1. Trait bounds
 
-Replace the five `__` holes in `src/bin/bounds.rs`. Keep the bodies and the
+Replace the seven `__` holes in `src/bin/bounds.rs`. Keep the bodies and the
 calls in `main` as given. Use `+` to combine trait bounds.
 
 1. In `sorted_copy`, write the bounds inside `<...>` so that you can clone the
@@ -14,6 +14,9 @@ calls in `main` as given. Use `+` to combine trait bounds.
 4. In `doubled`, write a return-position `impl Trait`. The caller must be able
    to read `i32` values from either end, get the exact length and clone the
    iterator at the current position.
+5. In `Checkpoint`, add a bound on the struct's type parameter so that the
+   saved value can use the iterator's item type.
+6. In `Labelled`, add the supertrait required by the default `label` method.
 
 ```sh
 cargo run --bin bounds
@@ -49,9 +52,10 @@ cargo run --bin readings
 
 ## 4. Grid traversal
 
-In `src/bin/grid.rs`, implement `Grid::cells`, `Cells::next` and `IntoIterator`
-for `&Grid<T>`. Both `grid.cells()` and `for cell in &grid` traverse the same
-cells without moving or copying the values. Each item is `(x, y, &value)`.
+In `src/bin/grid.rs`, implement `Grid::cells`, `Iterator` for `Cells<'a, T>` and
+`IntoIterator` for `&Grid<T>`. Both `grid.cells()` and `for cell in &grid`
+traverse the same cells without moving or copying the values. Each item is
+`(x, y, &value)`.
 
 The input vector contains complete rows from top to bottom. Within each row,
 the input order is left to right. Traverse even rows from left to right and odd

@@ -21,6 +21,20 @@ fn doubled(values: Vec<i32>) -> __ {
     values.into_iter().map(|value| value * 2)
 }
 
+struct Checkpoint<I: __> {
+    iterator: I,
+    last: Option<I::Item>,
+}
+
+trait Labelled: __ {
+    fn label(&self) -> String {
+        format!("[{self}]")
+    }
+}
+
+impl Labelled for i32 {}
+impl Labelled for String {}
+
 fn main() {
     let words = ["pear", "apple", "apple"].map(String::from);
     assert_eq!(sorted_copy(&words), ["apple", "apple", "pear"]);
@@ -42,4 +56,23 @@ fn main() {
     assert_eq!(values.len(), 1);
     assert_eq!(copy.next(), Some(2));
     assert_eq!(copy.next(), Some(4));
+
+    let mut checkpoint = Checkpoint {
+        iterator: 2..5,
+        last: None,
+    };
+    checkpoint.last = checkpoint.iterator.next();
+    assert_eq!(checkpoint.last, Some(2));
+    assert_eq!(checkpoint.iterator.next(), Some(3));
+
+    let mut checkpoint = Checkpoint {
+        iterator: vec![String::from("first"), String::from("second")].into_iter(),
+        last: None,
+    };
+    checkpoint.last = checkpoint.iterator.next();
+    assert_eq!(checkpoint.last.as_deref(), Some("first"));
+    assert_eq!(checkpoint.iterator.next().as_deref(), Some("second"));
+
+    assert_eq!(42.label(), "[42]");
+    assert_eq!(String::from("tram").label(), "[tram]");
 }

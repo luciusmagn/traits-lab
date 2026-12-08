@@ -21,23 +21,6 @@ struct Cells<'a, T> {
     index: usize,
 }
 
-impl<'a, T> Iterator for Cells<'a, T> {
-    type Item = (usize, usize, &'a T);
-
-    fn next(&mut self) -> Option<Self::Item> {
-        todo!()
-    }
-}
-
-impl<'a, T> IntoIterator for &'a Grid<T> {
-    type Item = (usize, usize, &'a T);
-    type IntoIter = Cells<'a, T>;
-
-    fn into_iter(self) -> Self::IntoIter {
-        todo!()
-    }
-}
-
 fn main() {
     let grid = Grid::new(3, 3, ('a'..='i').collect());
     let cells: Vec<_> = grid.cells().map(|(x, y, value)| (x, y, *value)).collect();
