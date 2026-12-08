@@ -1,8 +1,25 @@
 # Traits, generics and iterators
 
-Complete the `todo!()` bodies.
+## 1. Trait bounds
 
-## 1. Transit fares
+Replace the five `__` holes in `src/bin/bounds.rs`. Keep the bodies and the
+calls in `main` as given. Use `+` to combine trait bounds.
+
+1. In `sorted_copy`, write the bounds inside `<...>` so that you can clone the
+   values from the slice and sort the resulting vector.
+2. In `describe_max`, fill in the `where` clause. The items must be comparable
+   in a total order, and you must be able to format the maximum with `{}`.
+3. In `last_and_remaining`, write an argument-position `impl Trait`. You need
+   to take an `i32` from the back and get the exact remaining length.
+4. In `doubled`, write a return-position `impl Trait`. The caller must be able
+   to read `i32` values from either end, get the exact length and clone the
+   iterator at the current position.
+
+```sh
+cargo run --bin bounds
+```
+
+## 2. Transit fares
 
 In `src/bin/fares.rs`, implement `Fare` for both fare types. `FlatFare` charges
 one fixed price. `MeteredFare` charges a boarding fee plus a fee for every stop.
@@ -16,7 +33,7 @@ if there are no fares.
 cargo run --bin fares
 ```
 
-## 2. Temperature readings
+## 3. Temperature readings
 
 In `src/bin/readings.rs`, implement `warm_readings` and `summarize`.
 
@@ -29,7 +46,7 @@ In `src/bin/readings.rs`, implement `warm_readings` and `summarize`.
 cargo run --bin readings
 ```
 
-## 3. Grid traversal
+## 4. Grid traversal
 
 In `src/bin/grid.rs`, implement `Grid::cells`, `Cells::next` and `IntoIterator`
 for `&Grid<T>`. Both `grid.cells()` and `for cell in &grid` traverse the same
